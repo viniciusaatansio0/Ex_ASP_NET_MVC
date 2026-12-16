@@ -1,0 +1,33 @@
+@model List<Evento>
+@{
+    ViewData["Title"] = "Listagem de Eventos";
+}
+
+<h1>Listagem Geral de Eventos</h1>
+
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Nome do Evento</th>
+        <th>Descrição</th>
+        <th>Local</th>
+        <th>Data do evento</th>
+        <th>Quatidade de vagas</th>
+        <th>Valor do ingresso</th>
+    </tr>
+    @foreach (Evento a in Model)
+    {
+        <tr>
+            <td>@a.Id</td>
+            <td>@a.Nome</td>
+            <td>@a.Descricao</td>
+            <td>@a.Local</td>
+            <td>@a.DataEvento</td>
+            <td>@a.QuantidadeVagas</td>
+            <td>@a.ValorIngresso</td>
+            <td>
+                <a asp-action="Detalhes" asp-route-id="@a.Id">Ver</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,61 @@
+@model Ex_ASP_NET_MVC.ViewModels.BuscaEventoViewModel
+
+@{
+    ViewData["Title"] = "Buscar Eventos";
+}
+
+<div>
+    <h2>Buscar Eventos</h2>
+    <hr />
+
+    <form asp-action="Buscar" method="post">
+        <div>
+            <div>
+                <label asp-for="NomeBusca">Nome do Evento</label>
+                <input asp-for="NomeBusca" placeholder="Digite o nome do evento..." />
+            </div>
+        </div>
+
+        <div>
+            <button type="submit">Pesquisar</button>
+        </div>
+    </form>
+
+    <h4>Resultados da Pesquisa</h4>
+
+    @if (Model.Resultados == null || !Model.Resultados.Any())
+    {
+        <div>
+            Nenhum evento encontrado com os critérios informados.
+        </div>
+    }
+    else
+    {
+        <table>
+            <tr>
+                <th>Id</th>
+                <th>Nome do Evento</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Data do evento</th>
+                <th>Quatidade de vagas</th>
+                <th>Valor do ingresso</th>
+            </tr>
+            @foreach (Evento a in Model.Resultados)
+            {
+                <tr>
+                    <td>@a.Id</td>
+                    <td>@a.Nome</td>
+                    <td>@a.Descricao</td>
+                    <td>@a.Local</td>
+                    <td>@a.DataEvento</td>
+                    <td>@a.QuantidadeVagas</td>
+                    <td>@a.ValorIngresso</td>
+                    <td>
+                        <a asp-action="Detalhes" asp-route-id="@a.Id">Ver</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+</div>
